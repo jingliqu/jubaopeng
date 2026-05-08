@@ -1,0 +1,89 @@
+<view class="page">
+
+  <view class="page-header">
+    <text class="hd-icon">💰</text>
+    <text class="hd-title">工作信息设置</text>
+    <text class="hd-sub">系统按当月工作日自动折算日薪与时薪</text>
+  </view>
+
+  <!-- 薪资与时间 -->
+  <view class="form-card">
+
+    <view class="form-row">
+      <view class="row-lbl">
+        <text class="lbl-icon">💵</text>
+        <text class="lbl-txt">月薪（元）</text>
+      </view>
+      <view class="input-box">
+        <text class="input-prefix">¥</text>
+        <input class="row-input" type="digit" placeholder="例如：8000"
+          placeholder-style="color:rgba(255,215,0,0.22)"
+          value="{{monthlySalary}}" bindinput="onSalaryInput" maxlength="10" />
+      </view>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="form-row">
+      <view class="row-lbl">
+        <text class="lbl-icon">🌅</text>
+        <text class="lbl-txt">上班时间</text>
+      </view>
+      <picker mode="time" value="{{workStartTime}}" bindchange="onStartChange">
+        <view class="picker-box">
+          <text class="picker-val">{{workStartTime}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="form-row">
+      <view class="row-lbl">
+        <text class="lbl-icon">🌆</text>
+        <text class="lbl-txt">下班时间</text>
+      </view>
+      <picker mode="time" value="{{workEndTime}}" bindchange="onEndChange">
+        <view class="picker-box">
+          <text class="picker-val">{{workEndTime}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+  </view>
+
+  <!-- 折算预览 -->
+  <view class="preview-card" wx:if="{{previewInfo}}">
+    <text class="preview-lbl">📊 自动折算结果</text>
+    <text class="preview-content">{{previewInfo}}</text>
+  </view>
+
+  <!-- 主题选择 -->
+  <view class="section-title">
+    <text class="section-icon">🎨</text>
+    <text class="section-txt">选择主题</text>
+  </view>
+
+  <view class="theme-grid">
+    <view wx:for="{{themes}}" wx:key="id"
+      class="theme-card {{item.id === currentTheme ? 'card-active' : ''}}"
+      style="{{item.id === currentTheme ? 'border-color:' + item.primaryColor + ';background:' + item.primaryColor + '15' : ''}}"
+      bindtap="selectTheme" data-id="{{item.id}}">
+      <view class="card-bg" style="background-color:{{item.bgColor}}">
+        <text class="card-icon">{{item.icon}}</text>
+      </view>
+      <text class="card-name" style="{{item.id === currentTheme ? 'color:' + item.primaryColor : ''}}">{{item.name}}</text>
+      <view class="card-check" wx:if="{{item.id === currentTheme}}" style="background:{{item.primaryColor}}">
+        <text class="check-mark">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 保存 -->
+  <view class="save-btn" bindtap="save">
+    <text class="save-txt">保存</text>
+  </view>
+
+</view>

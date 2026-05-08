@@ -1,0 +1,122 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #050510 0%, #080818 100%);
+  padding: 0 32rpx 80rpx;
+  box-sizing: border-box;
+}
+
+/* ─── 头部 ─── */
+.page-header {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 60rpx 0 40rpx;
+}
+.hd-icon  { font-size: 72rpx; margin-bottom: 14rpx; }
+.hd-title {
+  font-size: 36rpx; font-weight: 700; color: #FFD700;
+  text-shadow: 0 0 20rpx rgba(255,215,0,0.4);
+}
+.hd-sub {
+  font-size: 22rpx; color: rgba(255,165,0,0.45);
+  margin-top: 10rpx; letter-spacing: 1rpx; text-align: center;
+}
+
+/* ─── 表单卡片 ─── */
+.form-card {
+  background: rgba(255,215,0,0.04);
+  border: 1rpx solid rgba(255,215,0,0.14);
+  border-radius: 24rpx; overflow: hidden; margin-bottom: 28rpx;
+}
+.form-row {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 34rpx 36rpx;
+}
+.row-lbl   { display: flex; align-items: center; gap: 14rpx; }
+.lbl-icon  { font-size: 36rpx; }
+.lbl-txt   { font-size: 28rpx; color: rgba(220,200,160,0.85); }
+.divider   { height: 1rpx; background: rgba(255,215,0,0.09); margin: 0 36rpx; }
+
+.input-box {
+  display: flex; align-items: center;
+  background: rgba(255,215,0,0.07);
+  border: 1rpx solid rgba(255,215,0,0.18);
+  border-radius: 12rpx; padding: 10rpx 18rpx;
+}
+.input-prefix { font-size: 28rpx; color: rgba(255,215,0,0.55); margin-right: 6rpx; }
+.row-input    { font-size: 30rpx; color: #FFD700; font-weight: 600; width: 150rpx; text-align: right; }
+
+.picker-box {
+  display: flex; align-items: center; gap: 8rpx;
+  background: rgba(255,215,0,0.07);
+  border: 1rpx solid rgba(255,215,0,0.18);
+  border-radius: 12rpx; padding: 10rpx 18rpx;
+}
+.picker-val   { font-size: 32rpx; color: #FFD700; font-weight: 600; letter-spacing: 2rpx; }
+.picker-arrow { font-size: 32rpx; color: rgba(255,215,0,0.38); }
+
+/* ─── 折算预览 ─── */
+.preview-card {
+  background: linear-gradient(135deg, rgba(255,215,0,0.06), rgba(255,140,0,0.03));
+  border: 1rpx solid rgba(255,215,0,0.18);
+  border-radius: 20rpx; padding: 26rpx 36rpx;
+  margin-bottom: 36rpx;
+  display: flex; flex-direction: column; gap: 10rpx;
+}
+.preview-lbl     { font-size: 22rpx; color: rgba(255,165,0,0.5); letter-spacing: 2rpx; }
+.preview-content { font-size: 24rpx; color: rgba(255,215,0,0.65); letter-spacing: 1rpx; line-height: 1.7; }
+
+/* ─── 主题选择 ─── */
+.section-title {
+  display: flex; align-items: center; gap: 12rpx;
+  margin-bottom: 22rpx;
+}
+.section-icon { font-size: 32rpx; }
+.section-txt  { font-size: 28rpx; font-weight: 600; color: rgba(220,200,160,0.8); }
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+  margin-bottom: 44rpx;
+}
+
+.theme-card {
+  border: 2rpx solid rgba(255,255,255,0.1);
+  border-radius: 18rpx;
+  overflow: hidden;
+  display: flex; flex-direction: column; align-items: center;
+  padding-bottom: 16rpx;
+  position: relative;
+  transition: border-color 0.2s, background 0.2s;
+  background: rgba(255,255,255,0.03);
+}
+.theme-card:active { opacity: 0.8; transform: scale(0.97); }
+
+.card-bg {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+.card-icon { font-size: 52rpx; }
+.card-name {
+  font-size: 22rpx; color: rgba(200,190,170,0.65);
+  margin-top: 10rpx; letter-spacing: 1rpx;
+  text-align: center; padding: 0 8rpx;
+}
+
+.card-check {
+  position: absolute; top: 8rpx; right: 8rpx;
+  width: 32rpx; height: 32rpx; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.check-mark { font-size: 20rpx; color: #fff; font-weight: 700; }
+
+/* ─── 保存按钮 ─── */
+.save-btn {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  border-radius: 60rpx; padding: 30rpx 0;
+  text-align: center;
+  box-shadow: 0 8rpx 30rpx rgba(255,165,0,0.35);
+}
+.save-btn:active { opacity: 0.85; transform: scale(0.98); }
+.save-txt { font-size: 34rpx; font-weight: 700; color: #1a0800; letter-spacing: 5rpx; }

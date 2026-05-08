@@ -1,0 +1,568 @@
+/* ═══ 基础 ═══ */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ═══ 背景粒子 ═══ */
+.bg-layer { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+.bg-el {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  animation: bgPulse ease-in-out infinite;
+}
+@keyframes bgPulse {
+  0%,100% { opacity:0.1; transform:scale(0.8); }
+  50%      { opacity:0.7; transform:scale(1.2); }
+}
+/* 主题粒子色 */
+.theme-toilet  .bg-el { background: rgba(135,206,235,0.4); }
+.theme-safe    .bg-el { background: rgba(76,175,125,0.3); }
+.theme-ufo     .bg-el { background: rgba(168,85,247,0.4); }
+.theme-arcade  .bg-el { background: rgba(244,114,182,0.35); }
+.theme-barn    .bg-el { background: rgba(245,158,11,0.3); }
+
+/* bg-deco removed */
+
+/* ═══ 顶部 ═══ */
+.top-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 40rpx;
+  box-sizing: border-box;
+  z-index: 10;
+}
+.clock {
+  font-size: 32rpx;
+  font-weight: 300;
+  letter-spacing: 4rpx;
+  font-family: 'Courier New', monospace;
+}
+.day-badge {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 22rpx;
+  border-radius: 40rpx;
+  border: 1rpx solid transparent;
+}
+.badge-dot { width:12rpx; height:12rpx; border-radius:50%; background:rgba(150,150,150,0.5); }
+.d-on { animation: dotBlink 1.4s ease-in-out infinite; }
+@keyframes dotBlink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.badge-txt { font-size: 24rpx; }
+
+/* ═══ 收益 ═══ */
+.earnings-wrap {
+  display: flex; flex-direction: column; align-items: center;
+  margin-top: 4rpx; z-index: 10;
+}
+.earn-lbl { font-size:24rpx; letter-spacing:5rpx; }
+.earn-row  { display:flex; align-items:baseline; gap:6rpx; margin-top:4rpx; }
+.earn-unit { font-size:44rpx; font-weight:300; }
+.earn-num  {
+  font-size: 88rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+.earn-sub {
+  font-size: 22rpx;
+  margin-top: 6rpx;
+  letter-spacing: 1rpx;
+}
+
+/* ═══ 场景容器 ═══ */
+.scene {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+  padding: 10rpx 0;
+}
+.container-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.container-wrap.c-hit { animation: cHit 0.5s cubic-bezier(0.36,0.07,0.19,0.97); }
+@keyframes cHit {
+  0%   { transform:scale(1)    translateY(0); }
+  25%  { transform:scale(1.07) translateY(-12rpx); }
+  60%  { transform:scale(0.97) translateY(2rpx); }
+  100% { transform:scale(1)    translateY(0); }
+}
+
+/* ─── 洒落动效层 ─── */
+.falling-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+}
+.falling-item {
+  position: absolute;
+  top: -60rpx;
+  font-size: 38rpx;
+  animation: itemFall linear forwards;
+  pointer-events: none;
+}
+@keyframes itemFall {
+  0%   { transform: translateY(0)      rotate(0deg)   scale(1);    opacity: 1; }
+  60%  { opacity: 1; }
+  100% { transform: translateY(700rpx) rotate(740deg) scale(0.12); opacity: 0; }
+}
+
+/* ─── 容器内金钱堆积物件 ─── */
+.money-field, .toilet-water, .safe-interior, .ufo-dome, .arcade-screen, .barn-door {
+  position: relative;
+  overflow: hidden;
+}
+.m-item {
+  position: absolute;
+  font-size: 26rpx;
+  transform-origin: center bottom;
+  line-height: 1;
+}
+.m-item.item-pop { animation: itemPop 0.55s cubic-bezier(0.175,0.885,0.32,1.275) forwards; }
+@keyframes itemPop {
+  0%   { transform:scale(0) rotate(-200deg); opacity:0; }
+  65%  { transform:scale(1.4)  rotate(18deg);  opacity:1; }
+  100% { transform:scale(1)   rotate(0);      opacity:1; }
+}
+
+/* ═══ ① 聚宝盆 ═══ */
+.bowl-aura {
+  position: absolute;
+  width: 440rpx; height: 440rpx;
+  border-radius: 50%;
+  background: transparent;
+  top:50%; left:50%; transform:translate(-50%,-50%);
+  pointer-events: none; z-index:-1;
+}
+.bowl-aura.aura-on { animation: auraPulse 2.8s ease-in-out infinite; }
+@keyframes auraPulse {
+  0%,100% { transform:translate(-50%,-50%) scale(1); opacity:0.6; }
+  50%      { transform:translate(-50%,-50%) scale(1.15); opacity:1; }
+}
+.bowl-rim {
+  width: 330rpx; height: 52rpx;
+  border-radius: 50%;
+  position: relative; z-index:4;
+  box-shadow: inset 0 6rpx 14rpx rgba(255,255,255,0.35);
+}
+.rim-shine {
+  position:absolute; top:8rpx; left:18%; width:64%; height:16rpx;
+  background:rgba(255,255,255,0.42); border-radius:50%;
+}
+.bowl-body {
+  width: 300rpx; height: 230rpx;
+  margin-top: -14rpx;
+  border-radius: 0 0 150rpx 150rpx;
+  position: relative; z-index:3; overflow:hidden;
+  box-shadow: inset -35rpx 0 70rpx rgba(0,0,0,0.28),
+              inset 20rpx 0 50rpx rgba(255,255,255,0.12),
+              0 16rpx 50rpx rgba(255,130,0,0.45);
+}
+.body-hl {
+  position:absolute; left:12rpx; top:16rpx;
+  width:44rpx; height:150rpx;
+  background:linear-gradient(90deg,rgba(255,255,255,0.26) 0%,transparent 100%);
+  border-radius:22rpx;
+}
+.money-field { position:absolute; inset:0; }
+.bowl-neck {
+  width:100rpx; height:44rpx; margin-top:-8rpx;
+  background:linear-gradient(180deg,#B8860B,#8B6200);
+  clip-path:polygon(12% 0%,88% 0%,78% 100%,22% 100%);
+  z-index:2;
+}
+.bowl-foot {
+  width:200rpx; height:34rpx;
+  background:linear-gradient(180deg,#9A7000,#7A5500 45%,#9A7000);
+  border-radius:50%;
+  box-shadow:0 8rpx 20rpx rgba(0,0,0,0.5);
+  position:relative; z-index:2;
+}
+.foot-shine {
+  position:absolute; top:6rpx; left:20%; width:60%; height:12rpx;
+  background:rgba(255,255,255,0.2); border-radius:50%;
+}
+.amount-ov {
+  position:absolute; bottom:12rpx; left:0; right:0; text-align:center; z-index:5;
+}
+.amount-txt {
+  font-size:30rpx; font-weight:700;
+  color:rgba(255,255,255,0.92);
+  text-shadow:0 0 14rpx rgba(255,120,0,0.9), 0 2rpx 6rpx rgba(0,0,0,0.6);
+}
+
+/* ═══ ② 马桶 ═══ */
+.toilet-tank {
+  width: 180rpx; height: 110rpx;
+  background: linear-gradient(180deg, #e8e8e8, #d0d0d0);
+  border-radius: 14rpx 14rpx 6rpx 6rpx;
+  position: relative;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.3), inset 0 2rpx 6rpx rgba(255,255,255,0.6);
+  z-index: 3;
+}
+.tank-lid {
+  position:absolute; top:-12rpx; left:-8rpx; right:-8rpx; height:20rpx;
+  background:#d8d8d8; border-radius:10rpx;
+  box-shadow:0 -2rpx 8rpx rgba(0,0,0,0.2);
+}
+.flush-btn {
+  position:absolute; top:18rpx; right:18rpx;
+  width:36rpx; height:20rpx;
+  background:linear-gradient(180deg,#c0c0c0,#a0a0a0);
+  border-radius:10rpx;
+  box-shadow:0 2rpx 4rpx rgba(0,0,0,0.3);
+}
+.toilet-body {
+  width: 240rpx; height: 200rpx;
+  margin-top: -6rpx;
+  background: linear-gradient(180deg, #e0e0e0, #cccccc);
+  border-radius: 50% 50% 40% 40% / 30% 30% 50% 50%;
+  position: relative; overflow: hidden; z-index: 2;
+  box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.35),
+              inset 0 -10rpx 30rpx rgba(0,0,0,0.15),
+              inset 0 6rpx 14rpx rgba(255,255,255,0.5);
+}
+.toilet-seat {
+  position:absolute; top:-10rpx; left:-10rpx; right:-10rpx; height:28rpx;
+  background:linear-gradient(180deg,#f0f0f0,#d8d8d8);
+  border-radius:50%;
+  box-shadow:0 4rpx 8rpx rgba(0,0,0,0.2);
+  z-index:3;
+}
+.toilet-water {
+  position:absolute; bottom:0; left:10%; right:10%; top:40rpx;
+  background:radial-gradient(ellipse,#87CEEB60 0%,#4a9bc040 60%,transparent 100%);
+  border-radius:0 0 50% 50%;
+  overflow:hidden;
+}
+.toilet-ov { bottom:20rpx !important; }
+.toilet-base {
+  width:200rpx; height:30rpx;
+  background:linear-gradient(180deg,#cccccc,#aaaaaa);
+  border-radius:0 0 20rpx 20rpx;
+  box-shadow:0 6rpx 16rpx rgba(0,0,0,0.3);
+}
+
+/* ═══ ③ 保险箱 ═══ */
+.safe-body {
+  width: 280rpx; height: 260rpx;
+  background: linear-gradient(135deg, #3a3a3a 0%, #2a2a2a 50%, #1e1e1e 100%);
+  border-radius: 18rpx;
+  position: relative; overflow:hidden;
+  box-shadow: 0 12rpx 40rpx rgba(0,0,0,0.6),
+              inset 0 2rpx 6rpx rgba(255,255,255,0.08);
+}
+.safe-door {
+  position:absolute; left:0; top:0; bottom:0; right:46%;
+  background:linear-gradient(135deg,#444,#333,#222);
+  border-right:3rpx solid #555;
+  border-radius:18rpx 0 0 18rpx;
+}
+.safe-dial {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:70rpx; height:70rpx; border-radius:50%;
+  background:radial-gradient(circle,#888 0%,#555 50%,#333 100%);
+  box-shadow:0 0 0 6rpx #666, 0 0 0 10rpx #444, 0 4rpx 12rpx rgba(0,0,0,0.5);
+}
+.dial-mark {
+  position:absolute; top:6rpx; left:50%; transform:translateX(-50%);
+  width:4rpx; height:16rpx; background:#ffd700; border-radius:2rpx;
+}
+.safe-handle {
+  position:absolute; top:50%; right:-18rpx; transform:translateY(-50%);
+  width:22rpx; height:60rpx;
+  background:linear-gradient(90deg,#888,#666);
+  border-radius:11rpx;
+  box-shadow:2rpx 0 8rpx rgba(0,0,0,0.5);
+}
+.safe-hinge {
+  position:absolute; right:-8rpx;
+  width:16rpx; height:30rpx;
+  background:linear-gradient(90deg,#777,#555);
+  border-radius:8rpx;
+}
+.top-h { top:20rpx; }
+.bot-h { bottom:20rpx; }
+.safe-interior {
+  position:absolute; right:0; top:0; bottom:0; left:54%;
+  background:linear-gradient(180deg,#1a2e1a,#0d1a0d);
+  padding: 0;
+  overflow:hidden;
+}
+.safe-num { color:#4CAF7D !important; text-shadow:0 0 12rpx #4CAF7D80 !important; font-size:26rpx !important; }
+.safe-legs {
+  display:flex; gap:60rpx; margin-top:4rpx;
+}
+.safe-leg {
+  width:30rpx; height:24rpx;
+  background:linear-gradient(180deg,#444,#222);
+  border-radius:0 0 8rpx 8rpx;
+}
+
+/* ═══ ④ 飞碟 ═══ */
+.ufo-dome {
+  width: 200rpx; height: 140rpx;
+  background: linear-gradient(180deg,
+    rgba(180,130,255,0.5) 0%,
+    rgba(100,60,180,0.4) 60%,
+    rgba(80,40,160,0.3) 100%);
+  border-radius: 100rpx 100rpx 0 0;
+  position: relative; overflow: hidden;
+  border: 2rpx solid rgba(200,150,255,0.4);
+  box-shadow: 0 0 30rpx rgba(168,85,247,0.3),
+              inset 0 10rpx 30rpx rgba(255,255,255,0.1);
+}
+.ufo-num { color:#C084FC !important; text-shadow:0 0 14rpx #A855F780 !important; font-size:28rpx !important; }
+.ufo-disc {
+  width: 340rpx; height: 60rpx;
+  background: linear-gradient(180deg, #9090a0, #606070, #404050);
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 8rpx 30rpx rgba(0,0,0,0.5),
+              inset 0 4rpx 10rpx rgba(255,255,255,0.15),
+              0 0 40rpx rgba(168,85,247,0.3);
+  margin-top: -6rpx;
+}
+.ufo-ring {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:300rpx; height:40rpx; border-radius:50%;
+  border:3rpx solid rgba(200,150,255,0.3);
+}
+.ufo-light {
+  position:absolute; bottom:8rpx;
+  width:16rpx; height:16rpx; border-radius:50%;
+  background:rgba(150,150,180,0.3);
+  transition:background 0.3s, box-shadow 0.3s;
+}
+.ul1 { left:14%; } .ul2 { left:28%; } .ul3 { left:50%; transform:translateX(-50%); }
+.ul4 { right:28%; } .ul5 { right:14%; }
+.ul-on { background:#C084FC; box-shadow:0 0 12rpx #A855F7; animation:lightBlink 1s ease-in-out infinite; }
+@keyframes lightBlink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.ufo-beam {
+  width: 0; height: 0;
+  border-left: 50rpx solid transparent;
+  border-right: 50rpx solid transparent;
+  border-top: 140rpx solid transparent;
+  opacity: 0; transition: opacity 0.5s;
+}
+.ufo-beam.beam-on {
+  border-top-color: rgba(168,85,247,0.15);
+  opacity: 1;
+  animation: beamPulse 2s ease-in-out infinite;
+}
+@keyframes beamPulse {
+  0%,100%{opacity:0.4} 50%{opacity:0.8}
+}
+
+/* ═══ ⑤ 游戏机 ═══ */
+.arcade-top {
+  width: 260rpx; height: 50rpx;
+  background: linear-gradient(180deg, #2a0040, #1a0030);
+  border-radius: 14rpx 14rpx 0 0;
+  display:flex; align-items:center; justify-content:center;
+  border: 2rpx solid #F472B640;
+}
+.arcade-title {
+  font-size:18rpx; letter-spacing:3rpx;
+  color:#F472B6; opacity:0.7;
+}
+.arcade-body {
+  width: 260rpx;
+  background: linear-gradient(180deg, #1a0028, #12001e);
+  border: 2rpx solid #F472B640;
+  border-top: none;
+  border-radius: 0 0 8rpx 8rpx;
+}
+.arcade-screen {
+  width:220rpx; height:200rpx;
+  background:linear-gradient(180deg,#050015,#020010);
+  border:3rpx solid #00BFFF40;
+  border-radius:6rpx;
+  margin:16rpx auto 0;
+  position:relative; overflow:hidden;
+  box-shadow:0 0 20rpx #00BFFF20, inset 0 0 30rpx rgba(0,0,255,0.1);
+}
+.screen-scanline {
+  position:absolute; inset:0;
+  background:repeating-linear-gradient(
+    0deg, transparent, transparent 3rpx, rgba(0,0,0,0.15) 3rpx, rgba(0,0,0,0.15) 4rpx
+  );
+  pointer-events:none; z-index:10;
+}
+.arcade-score {
+  position:absolute; bottom:10rpx; left:0; right:0; text-align:center;
+  font-size:26rpx; font-weight:700;
+  color:#F472B6;
+  text-shadow:0 0 10rpx #F472B6;
+  z-index:5;
+}
+.arcade-panel {
+  display:flex; align-items:center; gap:12rpx;
+  padding:16rpx 20rpx; justify-content:center;
+}
+.arcade-btn {
+  width:32rpx; height:32rpx; border-radius:50%;
+  box-shadow:0 3rpx 0 rgba(0,0,0,0.4), 0 0 10rpx currentColor;
+}
+.abr { background:#FF4444; color:#FF4444; }
+.aby { background:#FFD700; color:#FFD700; }
+.abg { background:#44FF44; color:#44FF44; }
+.coin-slot {
+  width:6rpx; height:24rpx; margin-left:20rpx;
+  background:#333; border-radius:3rpx;
+  border:1rpx solid #555;
+}
+.arcade-base {
+  width:280rpx; height:20rpx;
+  background:linear-gradient(180deg,#2a0040,#1a0030);
+  border-radius:0 0 12rpx 12rpx;
+}
+
+/* ═══ ⑥ 粮仓 ═══ */
+.barn-roof { position:relative; z-index:3; }
+.roof-top {
+  width:0; height:0;
+  border-left:120rpx solid transparent;
+  border-right:120rpx solid transparent;
+  border-bottom:80rpx solid #8B0000;
+  margin: 0 auto;
+  filter:drop-shadow(0 -4rpx 8rpx rgba(0,0,0,0.4));
+}
+.roof-body {
+  width:280rpx; height:30rpx;
+  background:linear-gradient(180deg,#A00000,#800000);
+  border-radius:4rpx 4rpx 0 0;
+  margin:-2rpx auto 0;
+  box-shadow:0 4rpx 12rpx rgba(0,0,0,0.4);
+}
+.barn-body {
+  width:280rpx; height:220rpx;
+  background:linear-gradient(180deg,#8B4513,#6B3010);
+  position:relative; z-index:2;
+  border:3rpx solid #5a2a0a;
+  border-top:none;
+}
+.barn-window {
+  position:absolute; top:20rpx;
+  width:44rpx; height:44rpx;
+  background:linear-gradient(135deg,#87CEEB40,#4a9bc020);
+  border:2rpx solid #5a3010;
+  border-radius:50% 50% 0 0;
+}
+.bw-l { left:16rpx; }
+.bw-r { right:16rpx; }
+.barn-door {
+  position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+  width:140rpx; height:160rpx;
+  background:linear-gradient(180deg,#3a1a05,#2a1005);
+  border-radius:50rpx 50rpx 0 0;
+  border:2rpx solid #5a3010;
+  border-bottom:none;
+  overflow:hidden;
+}
+.barn-num { color:#FCD34D !important; text-shadow:0 0 12rpx #F59E0B80 !important; font-size:26rpx !important; }
+.barn-base {
+  width:300rpx; height:20rpx;
+  background:linear-gradient(180deg,#5a3010,#3a1a05);
+  border-radius:0 0 8rpx 8rpx;
+  box-shadow:0 6rpx 16rpx rgba(0,0,0,0.5);
+}
+
+/* ═══ 主题名 ═══ */
+.theme-name {
+  text-align:center; font-size:22rpx; letter-spacing:2rpx;
+  margin-top:10rpx; display:block; z-index:10;
+}
+
+/* ═══ 设置悬浮按钮 ═══ */
+.settings-fab {
+  position: fixed;
+  right: 32rpx;
+  bottom: 60rpx;
+  width: 80rpx; height: 80rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  border: 1rpx solid rgba(255,255,255,0.2);
+  display: flex; align-items:center; justify-content:center;
+  z-index: 50;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.4);
+}
+.settings-fab:active { opacity:0.7; transform:scale(0.93); }
+.fab-ico { font-size:36rpx; }
+
+/* ═══ 首次启动弹窗 ═══ */
+.setup-mask {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.88);
+  display: flex; align-items:center; justify-content:center;
+  z-index: 100;
+}
+.setup-modal {
+  width: 620rpx;
+  background: linear-gradient(180deg, #111124, #0a0a18);
+  border: 1rpx solid rgba(255,215,0,0.2);
+  border-radius: 32rpx;
+  padding: 50rpx 44rpx 44rpx;
+  display: flex; flex-direction:column; gap:28rpx;
+  box-shadow: 0 20rpx 60rpx rgba(0,0,0,0.8);
+}
+.setup-title {
+  font-size:38rpx; font-weight:700;
+  color:#FFD700; text-align:center;
+  text-shadow:0 0 20rpx rgba(255,215,0,0.5);
+}
+.setup-sub {
+  font-size:24rpx; color:rgba(255,165,0,0.5);
+  text-align:center; margin-top:-12rpx;
+  letter-spacing:1rpx;
+}
+.setup-row {
+  display:flex; justify-content:space-between; align-items:center;
+}
+.s-lbl { font-size:28rpx; color:rgba(220,200,160,0.85); }
+.s-input-wrap {
+  background:rgba(255,215,0,0.07);
+  border:1rpx solid rgba(255,215,0,0.2);
+  border-radius:12rpx; padding:10rpx 20rpx;
+  min-width:180rpx;
+}
+.s-input { font-size:30rpx; color:#FFD700; font-weight:600; width:160rpx; text-align:right; }
+.s-picker {
+  display:flex; align-items:center; gap:8rpx;
+  background:rgba(255,215,0,0.07);
+  border:1rpx solid rgba(255,215,0,0.2);
+  border-radius:12rpx; padding:10rpx 20rpx;
+  font-size:30rpx; color:#FFD700; font-weight:600;
+}
+.s-arrow { color:rgba(255,215,0,0.4); font-size:32rpx; }
+.setup-preview {
+  background:rgba(255,215,0,0.06);
+  border:1rpx solid rgba(255,215,0,0.15);
+  border-radius:16rpx; padding:16rpx 20rpx;
+}
+.preview-txt { font-size:22rpx; color:rgba(255,165,0,0.65); letter-spacing:1rpx; }
+.setup-confirm {
+  background:linear-gradient(135deg,#FFD700,#FFA500);
+  border-radius:50rpx; padding:28rpx 0;
+  text-align:center;
+  box-shadow:0 8rpx 30rpx rgba(255,165,0,0.4);
+}
+.setup-confirm:active { opacity:0.85; transform:scale(0.98); }
+.confirm-txt { font-size:32rpx; font-weight:700; color:#1a0800; letter-spacing:4rpx; }

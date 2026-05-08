@@ -1,0 +1,213 @@
+<view class="page theme-{{theme.containerType}}" style="background-color:{{theme.bgColor}}">
+
+  <!-- 背景粒子 -->
+  <view class="bg-layer">
+    <view wx:for="{{bgElements}}" wx:key="id" class="bg-el"
+      style="left:{{item.x}}%;top:{{item.y}}%;width:{{item.size}}rpx;height:{{item.size}}rpx;animation-delay:{{item.delay}}s;animation-duration:{{item.dur}}s">
+    </view>
+  </view>
+
+  <!-- 顶部 -->
+  <view class="top-bar">
+    <text class="clock" style="color:{{theme.textColor}}">{{currentTime}}</text>
+    <view class="day-badge {{isWeekday ? 'b-work' : 'b-rest'}}" style="border-color:{{theme.primaryColor}}40">
+      <view class="badge-dot {{isWorking ? 'd-on' : 'd-off'}}" style="{{isWorking ? 'background:'+theme.primaryColor : ''}}"></view>
+      <text class="badge-txt" style="color:{{theme.textColor}}90">{{isWeekday ? (isWorking ? '赚钱中' : '工作日') : '周末休息'}}</text>
+    </view>
+  </view>
+
+  <!-- 顶部：今日待赚 -->
+  <view class="earnings-wrap">
+    <text class="earn-lbl" style="color:{{theme.textColor}}50">今日待赚</text>
+    <view class="earn-row">
+      <text class="earn-unit" style="color:{{theme.primaryColor}}">¥</text>
+      <text class="earn-num" style="color:{{theme.textColor}};text-shadow:0 0 40rpx {{theme.primaryColor}}">{{displayAmount}}</text>
+    </view>
+    <text class="earn-sub" style="color:{{theme.textColor}}35">
+      {{isWeekday ? (isWorking ? '下班前还能赚这么多' : (displayAmount === '0.00' ? '今日工作已结束' : '上班后开始倒计时')) : '周末不计薪，好好休息'}}
+    </text>
+  </view>
+
+  <!-- ─── 容器区域 ─── -->
+  <view class="scene" bindtap="onContainerTap">
+
+    <!-- 点击洒落层 -->
+    <view class="falling-layer">
+      <view wx:for="{{fallingItems}}" wx:key="id"
+        class="falling-item"
+        style="left:{{item.x}}%;animation-duration:{{item.duration}}s;animation-delay:{{item.delay}}s">
+        {{theme.moneyEmoji}}
+      </view>
+    </view>
+
+    <view class="container-wrap {{containerTapping ? 'c-hit' : ''}}">
+
+      <!-- ① 聚宝盆 -->
+      <block wx:if="{{theme.containerType === 'bowl'}}">
+        <view class="bowl-aura {{isWorking ? 'aura-on' : ''}}" style="box-shadow:0 0 80rpx 40rpx {{theme.primaryColor}}30"></view>
+        <view class="bowl-rim" style="background:linear-gradient(180deg,#FFE44D,#FFD700,#C8A000);box-shadow:0 -6rpx 24rpx {{theme.primaryColor}}50,0 6rpx 12rpx #00000080">
+          <view class="rim-shine"></view>
+        </view>
+        <view class="bowl-body" style="background:linear-gradient(175deg,#FFD700,#FFA500 40%,#FF8C00 68%,#B8860B)">
+          <view class="body-hl"></view>
+          <view class="money-field">
+            <text wx:for="{{moneyItems}}" wx:key="id"
+              class="m-item {{item.isNew ? 'item-pop' : ''}}"
+              style="left:{{item.x}}%;bottom:{{item.y}}%">{{theme.moneyEmoji}}</text>
+          </view>
+          <view class="amount-ov"><text class="amount-txt">¥{{earnedDisplay}}</text></view>
+        </view>
+        <view class="bowl-neck"></view>
+        <view class="bowl-foot"><view class="foot-shine"></view></view>
+      </block>
+
+      <!-- ② 马桶 -->
+      <block wx:elif="{{theme.containerType === 'toilet'}}">
+        <view class="toilet-tank">
+          <view class="tank-lid"></view>
+          <view class="flush-btn"></view>
+        </view>
+        <view class="toilet-body">
+          <view class="toilet-seat"></view>
+          <view class="toilet-water">
+            <text wx:for="{{moneyItems}}" wx:key="id"
+              class="m-item {{item.isNew ? 'item-pop' : ''}}"
+              style="left:{{item.x}}%;bottom:{{item.y}}%">{{theme.moneyEmoji}}</text>
+          </view>
+          <view class="amount-ov toilet-ov"><text class="amount-txt">¥{{earnedDisplay}}</text></view>
+        </view>
+        <view class="toilet-base"></view>
+      </block>
+
+      <!-- ③ 保险箱 -->
+      <block wx:elif="{{theme.containerType === 'safe'}}">
+        <view class="safe-body">
+          <view class="safe-door">
+            <view class="safe-dial"><view class="dial-mark"></view></view>
+            <view class="safe-handle"></view>
+            <view class="safe-hinge top-h"></view>
+            <view class="safe-hinge bot-h"></view>
+          </view>
+          <view class="safe-interior">
+            <text wx:for="{{moneyItems}}" wx:key="id"
+              class="m-item {{item.isNew ? 'item-pop' : ''}}"
+              style="left:{{item.x}}%;bottom:{{item.y}}%">{{theme.moneyEmoji}}</text>
+            <view class="amount-ov"><text class="amount-txt safe-num">¥{{earnedDisplay}}</text></view>
+          </view>
+        </view>
+        <view class="safe-legs">
+          <view class="safe-leg"></view><view class="safe-leg"></view>
+          <view class="safe-leg"></view><view class="safe-leg"></view>
+        </view>
+      </block>
+
+      <!-- ④ 飞碟 -->
+      <block wx:elif="{{theme.containerType === 'ufo'}}">
+        <view class="ufo-dome">
+          <text wx:for="{{moneyItems}}" wx:key="id"
+            class="m-item {{item.isNew ? 'item-pop' : ''}}"
+            style="left:{{item.x}}%;bottom:{{item.y}}%">{{theme.moneyEmoji}}</text>
+          <view class="amount-ov"><text class="amount-txt ufo-num">¥{{earnedDisplay}}</text></view>
+        </view>
+        <view class="ufo-disc">
+          <view class="ufo-ring"></view>
+          <view class="ufo-light ul1 {{isWorking ? 'ul-on' : ''}}"></view>
+          <view class="ufo-light ul2 {{isWorking ? 'ul-on' : ''}}"></view>
+          <view class="ufo-light ul3 {{isWorking ? 'ul-on' : ''}}"></view>
+          <view class="ufo-light ul4 {{isWorking ? 'ul-on' : ''}}"></view>
+          <view class="ufo-light ul5 {{isWorking ? 'ul-on' : ''}}"></view>
+        </view>
+        <view class="ufo-beam {{isWorking ? 'beam-on' : ''}}"></view>
+      </block>
+
+      <!-- ⑤ 游戏机 -->
+      <block wx:elif="{{theme.containerType === 'arcade'}}">
+        <view class="arcade-top"><text class="arcade-title">EARN MACHINE</text></view>
+        <view class="arcade-body">
+          <view class="arcade-screen">
+            <view class="screen-scanline"></view>
+            <text wx:for="{{moneyItems}}" wx:key="id"
+              class="m-item {{item.isNew ? 'item-pop' : ''}}"
+              style="left:{{item.x}}%;bottom:{{item.y}}%">{{theme.moneyEmoji}}</text>
+            <view class="arcade-score">¥{{earnedDisplay}}</view>
+          </view>
+          <view class="arcade-panel">
+            <view class="arcade-btn abr"></view>
+            <view class="arcade-btn aby"></view>
+            <view class="arcade-btn abg"></view>
+            <view class="coin-slot"></view>
+          </view>
+        </view>
+        <view class="arcade-base"></view>
+      </block>
+
+      <!-- ⑥ 粮仓 -->
+      <block wx:elif="{{theme.containerType === 'barn'}}">
+        <view class="barn-roof">
+          <view class="roof-top"></view>
+          <view class="roof-body"></view>
+        </view>
+        <view class="barn-body">
+          <view class="barn-window bw-l"></view>
+          <view class="barn-window bw-r"></view>
+          <view class="barn-door">
+            <text wx:for="{{moneyItems}}" wx:key="id"
+              class="m-item {{item.isNew ? 'item-pop' : ''}}"
+              style="left:{{item.x}}%;bottom:{{item.y}}%">{{theme.moneyEmoji}}</text>
+            <view class="amount-ov"><text class="amount-txt barn-num">¥{{earnedDisplay}}</text></view>
+          </view>
+        </view>
+        <view class="barn-base"></view>
+      </block>
+
+    </view>
+  </view>
+
+  <!-- 主题名 -->
+  <text class="theme-name" style="color:{{theme.textColor}}35">{{theme.icon}} {{theme.name}}</text>
+
+  <!-- 右下角设置按钮 -->
+  <view class="settings-fab" bindtap="goToSettings">
+    <text class="fab-ico">⚙️</text>
+  </view>
+
+  <!-- ─── 首次启动弹窗 ─── -->
+  <view class="setup-mask" wx:if="{{showSetup}}">
+    <view class="setup-modal">
+      <text class="setup-title">👋 欢迎使用聚宝盆</text>
+      <text class="setup-sub">输入月薪，系统自动按当月工作日折算</text>
+
+      <view class="setup-row">
+        <text class="s-lbl">💰 月薪（元）</text>
+        <view class="s-input-wrap">
+          <input class="s-input" type="digit" placeholder="例如：8000"
+            placeholder-style="color:rgba(255,215,0,0.25)"
+            value="{{setupSalary}}" bindinput="onSetupSalaryInput" />
+        </view>
+      </view>
+
+      <view class="setup-row">
+        <text class="s-lbl">🌅 上班时间</text>
+        <picker mode="time" value="{{setupStartTime}}" bindchange="onSetupStartChange">
+          <view class="s-picker"><text>{{setupStartTime}}</text><text class="s-arrow">›</text></view>
+        </picker>
+      </view>
+
+      <view class="setup-row">
+        <text class="s-lbl">🌆 下班时间</text>
+        <picker mode="time" value="{{setupEndTime}}" bindchange="onSetupEndChange">
+          <view class="s-picker"><text>{{setupEndTime}}</text><text class="s-arrow">›</text></view>
+        </picker>
+      </view>
+
+      <view class="setup-preview" wx:if="{{setupPreview}}">
+        <text class="preview-txt">{{setupPreview}}</text>
+      </view>
+
+      <view class="setup-confirm" bindtap="confirmSetup">
+        <text class="confirm-txt">开始赚钱 →</text>
+      </view>
+    </view>
+  </view>
+
+</view>

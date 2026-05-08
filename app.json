@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#050510",
+    "navigationBarTitleText": "聚宝盆",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#050510"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
